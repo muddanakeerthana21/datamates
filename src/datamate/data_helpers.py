@@ -35,3 +35,42 @@ def remove_duplicates(data: list[Any]) -> list[Any]:
             seen.add(item)
             unique_items.append(item)
     return unique_items
+
+
+def calculate_average(numbers: list[int | float]) -> float:
+    """Calculate the arithmetic average of a list of numbers.
+
+    Args:
+        numbers: A list of integer or float values.
+
+    Returns:
+        The average of the numbers as a float.
+    """
+    return sum(numbers) / len(numbers)
+
+
+def find_min_max(numbers: list[int | float]) -> tuple[int | float, int | float]:
+    """Find the minimum and maximum values in a list of numbers.
+
+    Args:
+        numbers: A list of integer or float values.
+
+    Returns:
+        A tuple containing (minimum, maximum).
+    """
+    return min(numbers), max(numbers)
+
+
+def count_frequency(data: list[Any]) -> dict[Any, int]:
+    """Count how many times each element occurs in a list.
+
+    Args:
+        data: The input list of hashable items.
+
+    Returns:
+        A dictionary mapping each element to its occurrence count.
+    """
+    counts: dict[Any, int] = {}
+    for item in data:
+        counts[item] = counts.get(item, 0) + 1
+    return counts
